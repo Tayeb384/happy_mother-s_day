@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقدیم به سهیلا احمدی | روز مادر مبارک</title>
+    <!-- فونت وزیر متن -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            /* متغیرهای رنگی که شما فراهم کردید */
+            --primary: #d63384; /* صورتی پررنگ */
+            --secondary: #ffccd5; /* صورتی ملایم */
+            --accent: #fff0f3; /* پس زمینه روشن */
+            --gold: #ffc107;
+            --text: #4a0a25;
+            --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1); /* سایه نرم */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: var(--accent);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+            /* اطمینان از اسکرول بعد از باز شدن */
+            overflow-y: hidden;
+        }
+
+        body::selection {
+            color: var(--primary);
+        }
+
+        /* --- 1. بخش انیمیشن ورودی (Gift Box) --- */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .gift-container {
+            position: relative;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .gift-box {
+            width: 150px;
+            height: 150px;
+            background: var(--primary);
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+
+        .gift-lid {
+            width: 170px;
+            height: 40px;
+            background: #b01c61;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            border-radius: 4px;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .ribbon-vertical {
+            position: absolute;
+            width: 30px;
+            height: 100%;
+            background: var(--gold);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .ribbon-horizontal {
+            position: absolute;
+            height: 30px;
+            width: 100%;
+            background: var(--gold);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .click-text {
+            margin-top: 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text); /* رنگ متن از متغیر شما */
+            text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.8);
+            animation: pulse 1.5s infinite;
+        }
+
+        /* انیمیشن باز شدن جعبه */
+        .gift-opened .gift-lid {
+            transform: translateY(-80px) rotate(-15deg);
+        }
+        
+        .fade-out {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.5);
+        }
+
+        /* --- 2. محتوای اصلی --- */
+        #main-content {
+            opacity: 0;
+            transition: opacity 2s ease;
+            display: none; 
+        }
+
+        .show-content {
+            display: block !important;
+            opacity: 1 !important;
+        }
+
+        header {
+            min-height: 80vh;
+            display: flex; 
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #fff 0%, var(--accent) 100%);
+            padding: 2rem;
+            position: relative;
+        }
+
+        .profile-frame {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 0 0 8px var(--primary), 0 10px 20px rgba(0,0,0,0.2);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--text);
+            font-weight: normal;
+        }
+
+        /* --- 3. گالری عکس پولاروید (Advanced Styles) --- */
+        .gallery-section {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '💖';
+            display: block;
+            margin: 10px auto;
+            font-size: 1.5rem;
+        }
+
+        .gallery-grid {
+            display: flex; /* تغییر به فلکس برای کنترل بهتر چرخش */
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 50px 15px; /* فضای پایین بیشتر برای متن */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            width: 300px; /* اندازه ثابت */
+            max-width: 90vw;
+            position: relative;
+            cursor: pointer;
+            /* چرخش تصادفی اولیه */
+            transform: rotate(-3deg); 
+        }
+
+        /* چرخش‌های نامنظم برای حس آلبوم */
+        .polaroid:nth-child(2) { transform: rotate(2deg); }
+        .polaroid:nth-child(3) { transform: rotate(-1deg); }
+        .polaroid:nth-child(4) { transform: rotate(5deg); }
+
+        .polaroid:hover {
+            transform: scale(1.1) rotate(0deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            /* افکت ملایم قدیمی‌تر */
+            filter: saturate(1.2); 
+            transition: transform 0.5s ease;
+        }
+        
+        .polaroid:hover img {
+            transform: scale(1.05);
+        }
+
+        .polaroid-caption {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            right: 0;
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace; 
+            color: var(--text);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* --- 4. نامه و تایپوگرافی (برای متن ۵ برابر) --- */
+        .letter-section {
+            background-color: var(--accent);
+            padding: 5rem 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .letter-paper {
+            background: #fff;
+            padding: 3rem;
+            max-width: 800px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            line-height: 2;
+            font-size: 1.1rem;
+            position: relative;
+            text-align: justify;
+        }
+        
+        .letter-paper p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- 5. باغچه تعاملی --- */
+        .garden-section {
+            height: 500px;
+            background: linear-gradient(to top, #e6f7e9 0%, #fff 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: flex-start; /* تغییر برای آزادی عمل بیشتر */
+            align-items: center;
+            flex-direction: column;
+            padding-top: 50px;
+            border-top: 5px solid #a3d9a5;
+            cursor: pointer;
+        }
+        
+        .garden-title {
+             color: #2d6a4f; 
+             margin-bottom: 20px; 
+             text-shadow: 1px 1px 1px #fff;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 3rem;
+            transform-origin: bottom center; /* مهم برای انیمیشن رشد */
+            animation: growFlower 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            pointer-events: none;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+        }
+
+        /* --- دکمه موزیک شناور --- */
+        .music-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.5);
+            cursor: pointer;
+            z-index: 1000;
+            border: none;
+            transition: transform 0.2s;
+        }
+        
+        .music-btn:hover { transform: scale(1.1); }
+        .music-anim { animation: spin 3s linear infinite; }
+
+        .fet {
+            background: var(--secondary); padding: 20px; border-radius: 10px; width: 300px; max-width: 90vw; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all .5s ease-in-out;
+        }
+
+        .fet:hover {
+            background: #f8d2d9;
+            transform: translateY(-10px);
+        }
+
+        /* Animations */
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.8; transform: scale(0.95); } }
+        @keyframes growFlower {
+             from { transform: translate(-50%, 0) scale(0) rotate(var(--rot)); }
+             to { transform: translate(-50%, 0) scale(1) rotate(var(--rot)); }
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes popIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Media Queries برای موبایل */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .profile-frame { width: 180px; height: 180px; }
+            .gallery-grid { flex-direction: column; align-items: center; }
+            .polaroid { width: 90%; transform: rotate(0deg) !important; }
+            .letter-paper { padding: 1.5rem; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- موزیک -->
+    <audio id="bg-music">
+        <source src="./mother.mp3">
+    </audio>
+
+    <!-- دکمه شناور موزیک -->
+    <button id="music-toggle" class="music-btn">🎵</button>
+
+    <!-- 1. صفحه ورود (جعبه هدیه) -->
+    <div id="intro-overlay">
+        <div class="gift-container" id="gift-trigger">
+            <div class="gift-box">
+                <div class="ribbon-vertical"></div>
+                <div class="ribbon-horizontal"></div>
+                <div class="gift-lid">
+                    <div class="ribbon-vertical"></div>
+                </div>
+            </div>
+        </div>
+        <div class="click-text">برای مادر عزیزم، ضربه بزنید</div>
+    </div>
+
+    <!-- 2. محتوای اصلی -->
+    <div id="main-content">
+        
+        <!-- Hero Section -->
+        <header>
+            <div class="profile-frame">
+                <img src="mother.png" alt="سهیلا احمدی">
+            </div>
+            <h1>سهیلا احمدی</h1>
+            <h2>ملکه زندگی من، روزت مبارک ❤️</h2>
+            <div style="margin-top: 30px; font-size: 2rem; color: var(--primary);">
+                ⬇️
+            </div>
+        </header>
+
+        <!-- ویژگی‌ها (Flexbox) -->
+        <!-- این بخش را از کد شما حفظ کردم -->
+        <section style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 2rem; background-color: white;">
+            <div class="fet">
+                <div style="font-size: 3rem;">💖</div>
+                <h3 style="color: var(--primary);">مهربانی بی‌پایان</h3>
+                <p>قلبی که هیچگاه از عشق ورزیدن خسته نمی‌شود.</p>
+            </div>
+            <div class="fet">
+                <div style="font-size: 3rem;">🛡️</div>
+                <h3 style="color: var(--primary);">پشتیبان محکم</h3>
+                <p>تکیه‌گاهی امن برای تمام لحظات سخت زندگی من.</p>
+            </div>
+            <div class="fet">
+                <div style="font-size: 3rem;">🌸</div>
+                <h3 style="color: var(--primary);">زیبایی درون</h3>
+                <p>روحی بزرگ که دنیا را برای ما زیباتر کرده است.</p>
+            </div>
+        </section>
+
+        <!-- گالری (Polaroid Gallery) -->
+        <section class="gallery-section">
+            <h2 class="section-title">خاطرات شیرین ما</h2>
+            <div class="gallery-grid">
+                <!-- عکس 1 (Polaroid Style) -->
+                <div class="polaroid">
+                    <img src="mother_1.jpg" alt="خاطره 1">
+                    <div class="polaroid-caption">معنای زندگی</div>
+                </div>
+                <!-- عکس 2 (Polaroid Style) -->
+                <div class="polaroid">
+                    <img src="mother_2.jpg" alt="خاطره 2">
+                    <div class="polaroid-caption">امید من</div>
+                </div>
+                <!-- عکس 3 (Polaroid Style) -->
+                <div class="polaroid">
+                    <img src="mother_3.jpg" alt="خاطره 3">
+                    <div class="polaroid-caption">آرامش خانه</div>
+                </div>
+                <!-- عکس 4 (Polaroid Style) -->
+                <div class="polaroid">
+                    <img src="mother_4.jpg" alt="خاطره 4">
+                    <div class="polaroid-caption">بهترین دوست</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- نامه (Javascript Typewriter - 5x Text) -->
+        <section class="letter-section">
+            <div class="letter-paper">
+                <div id="typewriter-text">
+                    <!-- متن طولانی اینجا تایپ خواهد شد -->
+                </div>
+                <p style="text-align: left; font-weight: bold; color: var(--primary); margin-top: 30px;">
+                    دوستت دارم بی‌نهایت،<br>محمد طیب
+                </p>
+            </div>
+        </section>
+
+        <!-- باغچه تعاملی (Javascript Events) -->
+        <section class="garden-section" id="garden-area">
+            <h2 class="garden-title">🌱 برای مامان گل بکار (کلیک کن) 🌱</h2>
+            <p style="color: #555;">با هر کلیک یک شاخه گل با عشق سبز می‌شود</p>
+        </section>
+
+        <footer style="background: #333; color: white; text-align: center; padding: 2rem;">
+            <p>این سایت کوچکترین هدیه برای بزرگترین مادر دنیا</p>
+            <p style="font-size: 0.8rem; color: #aaa; margin-top: 10px;">طراحی شده توسط محمد طیب | 2025</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- 1. متون طولانی (نامه 5 برابر) ---
+        const longMessage = [
+            "سلام به عزیزترین موجود زندگی‌ام، سهیلا خانم گل...",
+            "امروز که قلم (یا بهتر بگویم کیبورد) را به دست گرفتم، می‌خواهم حرف‌هایی را بزنم که شاید در روزمرگی‌های زندگی گم شده‌اند. مادر واژه‌ای است که همه می‌شناسند، اما تو برای من فراتر از یک واژه‌ای. تو معنای زنده‌بودن من هستی. ❤️",
+            "یادم می‌آید روزهایی را که من کودک بودم و تو با چه صبری، با چه حوصله‌ای کنارم بودی. یادم می‌آید شب‌هایی که خودت خواب نداشتی تا من آرام بخوابم. یادم می‌آید لقمه‌هایی که خودت نخوردی تا من سیر باشم. این‌ها فقط وظیفه مادری نبود، این‌ها عشق خالص بود.",
+            "مامان جان، تو به من یاد دادی که چطور در برابر طوفان‌های زندگی محکم بایستم. وقتی ناامید می‌شدم، نگاه تو کافی بود تا دوباره برخیزم. تو نه تنها مادر، بلکه بهترین معلم، صمیمی‌ترین دوست و بزرگترین حامی من بودی و هستی.",
+            "می‌خواهم بدانی که تک‌تک چروک‌های ریز صورتت برای من مقدس‌اند. هر تار سفید مویت نشانه‌ای از یک فداکاری است که برای من و خانواده‌مان کردی. من، محمد طیب، امروز با تمام وجودم تعظیم می‌کنم در برابر این همه عظمت.",
+            "از خدا می‌خواهم که سال‌های سال سایه‌ات بالای سر ما باشد. می‌خواهم بدانی که تمام تلاشم را می‌کنم تا پسری باشم که باعث افتخارت شود.",
+            "روزت مبارک تاج سر من. با تمام تار و پود وجودم دوستت دارم. همیشه لبخند بزن، چون لبخند تو بزرگترین هدیه‌ی خدا به من است. 🌸"
+        ];
+
+        // --- 2. عناصر DOM و تنظیمات اولیه ---
+        const giftTrigger = document.getElementById('gift-trigger');
+        const introOverlay = document.getElementById('intro-overlay');
+        const mainContent = document.getElementById('main-content');
+        const bgMusic = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle');
+        const gardenArea = document.getElementById('garden-area');
+        const typewriterContainer = document.getElementById('typewriter-text');
+        
+        let isMusicPlaying = false;
+
+        // --- 3. باز کردن هدیه ---
+        giftTrigger.addEventListener('click', () => {
+            // انیمیشن جعبه
+            giftTrigger.classList.add('gift-opened');
+            
+            // پخش موزیک
+            bgMusic.volume = 0.5;
+            bgMusic.play().then(() => {
+                musicBtn.style.display = 'flex'; // نمایش دکمه موزیک
+                musicBtn.classList.add('music-anim');
+                isMusicPlaying = true;
+            }).catch(e => console.log("Audio needs interaction to play."));
+
+            // محو کردن لایه ورودی و نمایش محتوا
+            setTimeout(() => {
+                introOverlay.classList.add('fade-out');
+                // بلافاصله بعد از محو شدن، محتوای اصلی را نمایش می‌دهیم
+                setTimeout(() => {
+                    mainContent.classList.add('show-content');
+                    document.body.style.overflowY = 'auto'; // فعال کردن اسکرول
+                    // شروع تایپ متن نامه
+                    startTypewriter(0);
+                }, 500); // تاخیر کمتر برای انتقال نرم
+            }, 1000);
+        });
+
+        // --- 4. کنترل موزیک ---
+        musicBtn.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicBtn.textContent = '🎵';
+                musicBtn.classList.add('music-anim');
+            } else {
+                bgMusic.pause();
+                musicBtn.textContent = '🔇';
+                musicBtn.classList.remove('music-anim');
+            }
+        });
+
+        // --- 5. افکت تایپ ماشین تحریر (Typewriter) پاراگراف به پاراگراف ---
+        function startTypewriter(paragraphIndex) {
+            if (paragraphIndex >= longMessage.length) return;
+
+            const p = document.createElement('p');
+            typewriterContainer.appendChild(p);
+            
+            let charIndex = 0;
+            const currentText = longMessage[paragraphIndex];
+
+            function typeChar() {
+                if (charIndex < currentText.length) {
+                    p.innerHTML += currentText.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeChar, 40); // سرعت تایپ کاراکتر
+                } else {
+                    // رفتن به پاراگراف بعدی بعد از مکث
+                    setTimeout(() => startTypewriter(paragraphIndex + 1), 1200);
+                }
+            }
+            typeChar();
+        }
+
+        // --- 6. باغچه تعاملی (Flower Garden) ---
+        const flowers = ['🌻', '🌷', '🌹', '🌸', '🌺', '🌼', '💐', '🏵️'];
+        
+        gardenArea.addEventListener('click', (e) => {
+            if(e.target !== gardenArea) return; // فقط کلیک روی پس زمینه
+
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            
+            // انتخاب شکل تصادفی
+            flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+            
+            // تنظیم موقعیت دقیق جایی که کلیک شده
+            const rect = gardenArea.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            flower.style.left = x + 'px'; 
+            flower.style.top = y + 'px';
+            
+            // چرخش تصادفی
+            const randomRot = (Math.random() * 40) - 20; // بین -20 تا +20 درجه
+            flower.style.setProperty('--rot', randomRot + 'deg');
+
+            gardenArea.appendChild(flower);
+            
+            // حذف گل بعد از مدتی برای جلوگیری از پر شدن DOM
+            setTimeout(() => {
+                flower.remove();
+            }, 5000);
+        });
+
+    </script>
+</body>
+</html>
